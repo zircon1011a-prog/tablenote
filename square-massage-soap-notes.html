@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Square SOAP Notes for Massage: A Simple Setup — Tablenote</title>
+<meta name="description" content="Use Square for booking and payment and keep massage SOAP notes somewhere built for them. What Square's forms and profile notes do, and a weekly routine.">
+<link rel="canonical" href="https://zircon1011a-prog.github.io/tablenote/square-massage-soap-notes.html">
+<meta property="og:title" content="SOAP Notes When You Book and Get Paid Through Square">
+<meta property="og:description" content="What Square's intake forms and customer notes cover, what they don't, and how solo massage therapists keep charting separate without double work.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/brand.css">
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); padding-block: 28px 80px; display: grid; gap: 16px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .doc h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; margin-top: 8px; }
+  .doc h2 { font-size: 26px; font-weight: 750; margin-top: 26px; }
+  .doc p, .doc li { max-width: 65ch; overflow-wrap: anywhere; }
+  .lede { font-size: 19px; color: var(--ink-2); margin: 0; }
+  .doc ul, .doc ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .note { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .note p { margin: 0; }
+  .note + .note { margin-top: -4px; }
+  .tip { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; }
+  .check { list-style: none; padding-left: 0 !important; }
+  .check li { padding-left: 30px; position: relative; break-inside: avoid; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border: 1.5px solid var(--ink-2); border-radius: 4px; }
+  .src { font-size: 15px; color: var(--ink-2); }
+  .cta { background: var(--accent-soft); border-radius: 12px; padding: 18px; display: grid; gap: 10px; }
+  .cta p { margin: 0; }
+  @media print {
+    .top, .cta, .noprint { display: none !important; }
+    body { background: #fff; color: #000; }
+    .doc { padding: 0; gap: 10px; }
+    .doc h2 { break-after: avoid; }
+    .check li::before { border-color: #000; }
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+  <div class="top">
+    <a class="wordmark" href="./" aria-label="Tablenote home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="4.6" rx="3.6" ry="2.6" fill="var(--accent)"/><rect x="5.5" y="9" width="13" height="13.5" rx="3" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M8.5 13.5h7M8.5 17h4.5" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Tablenote
+    </a>
+    <a class="btn small" href="app/">Try the free app</a>
+  </div>
+
+  <span class="label">Free resource for massage therapists</span>
+  <h1>SOAP notes when you run your practice on Square</h1>
+  <p class="lede">A lot of solo massage therapists book and take payment through Square and keep their charts somewhere else. That's a sensible split, not a workaround. Here's what Square's own help pages say its forms and customer notes are for, where they stop, and a simple routine that keeps your SOAP notes complete without typing everything twice.</p>
+
+  <nav class="toc noprint" aria-label="On this page">
+    <ol>
+      <li><a href="#does">What Square does for a massage practice</a></li>
+      <li><a href="#forms">Intake forms through Square</a></li>
+      <li><a href="#notes">Customer profile notes and files</a></li>
+      <li><a href="#split">Why therapists chart separately</a></li>
+      <li><a href="#setup">A setup that doesn't double your work</a></li>
+      <li><a href="#routine">The two-minute routine after each session</a></li>
+      <li><a href="#check">Monthly check</a></li>
+    </ol>
+  </nav>
+
+  <p class="tip">Square facts on this page come from Square's help center and legal pages, checked on 23 November 2026 (links at the end). Square changes features and plans, so confirm anything you rely on in your own dashboard. This isn't legal advice.</p>
+
+  <h2 id="does">What Square does for a massage practice</h2>
+  <p>For most solo therapists, Square handles the business side: the booking calendar, reminders, card payments, tips and a customer directory with each client's contact details and visit history. That's the part clients see, and it's the part that has to work every day.</p>
+  <p>Charting is the other half: what the client told you, what you found, what you did and what you plan next. When therapists ask in forums where Square keeps SOAP notes, the usual answer is that it doesn't have a charting screen built for them, and most people pair it with something else. Square does have two features that get close, so it's worth knowing exactly what they cover.</p>
+
+  <h2 id="forms">Intake forms through Square</h2>
+  <p>Square calls its digital forms Square Contracts. Its help article says you can automatically send a form <i>once a new appointment is booked</i>, and that forms can be used as intake forms or cancellation policy agreements. You set them up in the dashboard under Appointments &gt; Settings &gt; Communications, in the Forms section, and choose whether a form goes to all customers or only to those who haven't completed it, for all services or specific ones.</p>
+  <p>Some details matter for a massage practice:</p>
+  <ul>
+    <li><b>It's sent after booking.</b> The form goes out in the appointment notification by email or text. If you want the history before you confirm a new client, you'll need to check it yourself before the visit.</li>
+    <li><b>It's tied to a plan.</b> The article is written for Square Appointments Plus and Premium subscribers, and for Square Plus and Premium sellers with advanced bookings added. Check what your plan includes.</li>
+    <li><b>Where it lands.</b> Square says you can see all forms sent, and their signature status, from the customer panel in the Appointments dashboard. The signed form opens as a PDF.</li>
+  </ul>
+  <p>That makes Square forms a reasonable fit for a cancellation policy and a consent signature. For a health history you'll want to update every few visits, many therapists prefer an intake they can edit and keep next to the session notes. Our <a href="massage-intake-form.html">free intake form</a> lists what to ask.</p>
+
+  <h2 id="notes">Customer profile notes and files</h2>
+  <p>Square's customer directory lets you add notes and reminders to a customer profile, and attach files (PDF, JPEG, JPG, GIF or PNG, up to 20&nbsp;MB each, up to 100 files per profile). It's handy for &ldquo;prefers firm pressure&rdquo; or &ldquo;parks around the back.&rdquo;</p>
+  <p>The same help article also says this, and it settles the question for clinical notes:</p>
+  <div class="note"><p>Square asks sellers not to upload files containing sensitive confidential information, &ldquo;including personal health information&rdquo;, to customer profiles.</p></div>
+  <p>A SOAP note is health information almost by definition: complaints, pain levels, findings, areas treated. So keep profile notes to booking and preference details, and keep anything clinical somewhere else.</p>
+  <p>Square does publish a HIPAA Business Associate Agreement. It says Square may act as a business associate for some services and configurations, and that not all services are HIPAA-enabled. Whether HIPAA applies to your practice at all depends on how you work, for example whether you bill health insurance electronically. Ask your professional association rather than assuming either way.</p>
+
+  <h2 id="split">Why therapists chart separately</h2>
+  <ul>
+    <li><b>The note needs structure.</b> A plain text box makes it easy to skip the objective findings or the plan. A SOAP layout prompts all four parts every time.</li>
+    <li><b>You need a body chart.</b> Marking areas worked and tender spots is faster on a drawing than in words.</li>
+    <li><b>Records have to last.</b> How long you keep client records depends on your state and your license. Look up your state massage board's rules, or ask your professional association, and plan to keep records readable and exportable for that whole period, whatever booking tool you use later.</li>
+    <li><b>Booking tools change.</b> If you switch scheduling apps in three years, your charts shouldn't have to move with them.</li>
+  </ul>
+
+  <h2 id="setup">A setup that doesn't double your work</h2>
+  <ol>
+    <li><b>Let Square own the client's contact details.</b> Name, phone and email live in Square, since that's where bookings and receipts come from.</li>
+    <li><b>Copy the client list into your charting tool once.</b> If you export your customer list from Square as a spreadsheet file, bring it into your notes tool so names match, then add new clients by hand as they come.</li>
+    <li><b>Use one name format in both places.</b> &ldquo;Maria Lopez&rdquo; in Square and &ldquo;M. Lopez&rdquo; in your notes becomes a problem when you search years later.</li>
+    <li><b>Put a cancellation and consent form in Square</b> if your plan includes forms. Keep the health history with your notes, where you'll update it.</li>
+    <li><b>Never paste clinical details into Square profile notes</b> or appointment comments. If you catch yourself typing &ldquo;L shoulder pain 6/10&rdquo; in Square, move it.</li>
+  </ol>
+
+  <h2 id="routine">The two-minute routine after each session</h2>
+  <p>Most therapists write the note while the client dresses or right after checkout. A routine that holds up on a busy day:</p>
+  <ol>
+    <li>Take payment in Square as usual.</li>
+    <li>Open the client in your notes tool and start from last visit's note, so only what changed needs typing.</li>
+    <li>Fill S in the client's words, O with what you found, A with what you did and how they responded, P with the next visit and any home care you showed.</li>
+    <li>Mark the body chart and record the pain score before and after.</li>
+    <li>Save. If the date or length in the note disagrees with the Square appointment, fix it now, not at tax time.</li>
+  </ol>
+  <div class="note"><p><b>Example note:</b> S: Client reports L shoulder tightness for 1 week after moving house, 5/10 reaching overhead. O: L upper trapezius and levator scapulae tender to palpation; L shoulder flexion limited by end-range discomfort. A: 60 min, Swedish with focused work on L upper trap and levator, side-lying and prone; client reported 2/10 reaching overhead at end. P: Rebook in 2 weeks; showed doorway stretch.</p></div>
+  <p>More filled-in notes are on our <a href="massage-soap-note-examples.html">SOAP note examples</a> page, and a blank layout is on the <a href="soap-note-template.html">SOAP note template</a>.</p>
+
+  <h2 id="check">Monthly check</h2>
+  <ul class="check">
+    <li>Every paid Square appointment this month has a matching SOAP note</li>
+    <li>No health details in Square profile notes or appointment comments</li>
+    <li>New clients from Square are in your notes tool with the same name</li>
+    <li>Intake updated for anyone whose health or medications changed</li>
+    <li>A backup of your notes exists somewhere other than the device you write on</li>
+    <li>You know your state's record retention period and where you looked it up</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <p class="src">Square Support, &ldquo;Create automated digital forms with appointments&rdquo;: <a href="https://squareup.com/help/us/en/article/7104-contracts">squareup.com</a>. Square Support, &ldquo;Add file attachments and notes to customer profiles&rdquo;: <a href="https://squareup.com/help/us/en/article/8400-add-file-attachments-and-notes-to-customer-profiles">squareup.com</a>. Square, HIPAA Business Associate Agreement (last updated 16 March 2026): <a href="https://squareup.com/us/en/legal/general/hipaa">squareup.com</a>. All checked 23 November 2026.</p>
+
+  <div class="cta">
+    <p><b>Keep Square for payments and chart here.</b> Tablenote is a free SOAP notes app with a body chart, before-and-after pain scores and &ldquo;start from last visit.&rdquo; It can import a client list from a CSV export and save PDF or CSV copies. No signup; notes stay on your device, so set up a backup.</p>
+    <div><a class="btn" href="app/">Open the free app</a></div>
+  </div>
+
+  <p class="hint" style="margin-top:24px"><a href="./">Tablenote</a> · <a href="soap-note-template.html">SOAP note template</a> · <a href="massage-soap-note-examples.html">SOAP note examples</a> · <a href="massage-intake-form.html">Intake form</a> · <a href="massage-body-chart.html">Body chart</a> · <a href="massage-charting-abbreviations.html">Abbreviations</a> · <a href="privacy.html">Privacy</a></p>
+</main>
+</body>
+</html>
