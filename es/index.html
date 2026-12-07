@@ -397,6 +397,7 @@
   </div>
 </footer>
 
+<script src="../assets/sales.js"></script>
 <script src="../assets/bodychart.js"></script>
 <script>
 (function () {
@@ -480,10 +481,11 @@
   });
 
   // "Reserve" = pre-payment intent. Record the plan, then move to the form.
-  // Set this to the Lemon Squeezy checkout link when sales open; the founding button then goes straight to checkout.
-  var CHECKOUT_URL = '';
-  var MONTHLY_CHECKOUT_URL = '';
-  var LIFETIME_CHECKOUT_URL = '';
+  // Checkout links live in assets/sales.js; when set, the buttons go straight to checkout.
+  var sales = window.TABLENOTE_SALES || {};
+  var CHECKOUT_URL = sales.founding || '';
+  var MONTHLY_CHECKOUT_URL = sales.monthly || '';
+  var LIFETIME_CHECKOUT_URL = sales.lifetime || '';
   function toCheckout(id, url, label, event) {
     var old = document.getElementById(id);
     var link = document.createElement('a');

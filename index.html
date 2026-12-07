@@ -178,6 +178,7 @@
           <a class="btn ghost" href="#pricing" data-track="hero-pricing">See pricing</a>
         </div>
         <p class="fine"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/></svg>During the beta your notes stay on your device. Nothing is sent to our servers.</p>
+        <p class="fine"><a href="#signup" data-track="hero-signup">Plan to keep using it? Reserve the founding price before paid plans open.</a></p>
       </div>
 
       <div class="chart-form" aria-label="Interactive example of a Tablenote SOAP note">
@@ -348,9 +349,31 @@
     </div>
   </section>
 
+  <section class="band" id="resources">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">Free resources</span><h2>Templates and guides, no signup</h2></div>
+      <ul>
+        <li><a href="soap-note-template.html"><b>SOAP note template</b></a>: A blank massage SOAP note you can print.</li>
+        <li><a href="massage-soap-note-examples.html"><b>SOAP note examples</b></a>: Five filled-in massage sessions.</li>
+        <li><a href="massage-intake-form.html"><b>Intake form</b></a>: A printable massage client intake and consent form.</li>
+        <li><a href="massage-body-chart.html"><b>Body chart</b></a>: Front and back figures to print and mark.</li>
+        <li><a href="massage-charting-abbreviations.html"><b>Charting abbreviations</b></a>: Common massage therapy shorthand.</li>
+        <li><a href="free-massage-charting-options.html"><b>Free charting options</b></a>: Paper, phone notes or an app, compared.</li>
+        <li><a href="square-massage-soap-notes.html"><b>SOAP notes with Square</b></a>: Keep Square for payments and chart separately.</li>
+        <li><a href="ontario-rmt-record-keeping.html"><b>Ontario RMT records</b></a>: Record keeping checklist for Ontario RMTs.</li>
+        <li><a href="health-fund-massage-records-australia.html"><b>Health fund records (AU)</b></a>: Record checklist for remedial massage in Australia.</li>
+      </ul>
+      <p><a href="resources.html">All free resources</a></p>
+    </div>
+  </section>
+
   <section class="band faq" id="faq">
     <div class="wrap">
       <div class="sec-head"><span class="label">Questions</span><h2>Before you try it</h2></div>
+      <details>
+        <summary>Who makes Tablenote?</summary>
+        <p>A small independent project, not a booking or payments company. It is still in beta, so if something is missing or breaks, tell us through the <a href="contact.html">contact page</a>.</p>
+      </details>
       <details>
         <summary>Is Tablenote HIPAA compliant?</summary>
         <p>Your notes never leave your device, so we never receive or store client health information. Backups go only to places you choose, such as your own cloud drive.</p>
@@ -394,6 +417,7 @@
   </div>
 </footer>
 
+<script src="assets/sales.js"></script>
 <script src="assets/bodychart.js"></script>
 <script>
 (function () {
@@ -407,6 +431,7 @@
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event-' + name, title: name, event: true }); } catch (e) {}
   }
   hit('visit');
+  if (/[?&]from=app\b/.test(location.search)) track('from-app');
   document.querySelectorAll('[data-track]').forEach(function (a) {
     a.addEventListener('click', function () { track(a.getAttribute('data-track')); });
   });
@@ -451,10 +476,11 @@
   });
 
   // "Reserve" = pre-payment intent. Record the plan, then move to the form.
-  // Set this to the Lemon Squeezy checkout link when sales open; the founding button then goes straight to checkout.
-  var CHECKOUT_URL = '';
-  var MONTHLY_CHECKOUT_URL = '';
-  var LIFETIME_CHECKOUT_URL = '';
+  // Checkout links live in assets/sales.js; when set, the buttons go straight to checkout.
+  var sales = window.TABLENOTE_SALES || {};
+  var CHECKOUT_URL = sales.founding || '';
+  var MONTHLY_CHECKOUT_URL = sales.monthly || '';
+  var LIFETIME_CHECKOUT_URL = sales.lifetime || '';
   function toCheckout(id, url, label, event) {
     var old = document.getElementById(id);
     var link = document.createElement('a');

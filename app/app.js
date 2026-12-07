@@ -7,7 +7,8 @@
 
   // Sales switch. While checkoutUrl is empty the free limit is not enforced (beta stays fully open).
   // storeId: set to the Lemon Squeezy store id so only our keys unlock the app.
-  var SALES = { checkoutUrl: '', lifetimeUrl: '', storeId: null, freeClients: 3, priceLabel: '$59/year', lifetimeLabel: '$79 once' };
+  var CFG = window.TABLENOTE_SALES || {}; // links are set in ../assets/sales.js
+  var SALES = { checkoutUrl: CFG.founding || '', monthlyUrl: CFG.monthly || '', lifetimeUrl: CFG.lifetime || '', storeId: CFG.storeId || null, freeClients: 3, priceLabel: '$59/year', monthlyLabel: '$9/month', lifetimeLabel: '$79 once' };
   var LICENSE_API = 'https://api.lemonsqueezy.com/v1/licenses/';
   var view = document.getElementById('view');
   var saveState = document.getElementById('save-state');
@@ -47,6 +48,7 @@
       'up.free': 'The free plan covers {n} clients. A founding membership unlocks unlimited clients on your phone and laptop.',
       'up.buy': 'Become a founding member, {p}', 'up.once': 'Pay once, {p}', 'up.haveKey': 'Have a license key?',
       'up.keyPh': 'Paste the key from your receipt email', 'up.activate': 'Activate',
+      'ea.text': 'Planning to keep using Tablenote? Reserve the founding price before paid plans open. Nothing is charged.', 'ea.btn': 'Reserve my price', 'up.monthly': 'Monthly, {p}',
       'up.limit': 'You have {n} clients, the most the free plan holds. Your existing notes stay free to view, edit and export. To add more clients, become a founding member.',
       'lic.paste': 'Paste the license key from your receipt email.', 'lic.checking': 'Checking your key…',
       'lic.ok': 'Activated. Unlimited clients are unlocked on this device.',
@@ -173,6 +175,7 @@
       'up.free': 'Le forfait gratuit couvre {n} client(e)s. L’adhésion de membre fondateur débloque un nombre illimité de dossiers sur votre téléphone et votre portable.',
       'up.buy': 'Devenir membre fondateur, {p}', 'up.once': 'Payer une seule fois, {p}', 'up.haveKey': 'Vous avez une clé de licence?',
       'up.keyPh': 'Collez la clé reçue dans votre courriel de reçu', 'up.activate': 'Activer',
+      'ea.text': 'Vous comptez continuer avec Tablenote? Réservez le tarif fondateur avant l’ouverture des forfaits payants. Aucun montant n’est facturé.', 'ea.btn': 'Réserver mon tarif', 'up.monthly': 'Mensuel, {p}',
       'up.limit': 'Vous avez {n} client(e)s, le maximum du forfait gratuit. Vos notes existantes restent gratuites à consulter, modifier et exporter. Pour ajouter d’autres dossiers, devenez membre fondateur.',
       'lic.paste': 'Collez la clé de licence reçue dans votre courriel de reçu.', 'lic.checking': 'Vérification de la clé…',
       'lic.ok': 'Activée. Les dossiers illimités sont débloqués sur cet appareil.',
@@ -289,6 +292,7 @@
       'up.free': 'El plan gratuito cubre {n} clientes. La membresía de fundador desbloquea clientes ilimitados en tu teléfono y tu computadora.',
       'up.buy': 'Hazte miembro fundador, {p}', 'up.once': 'Paga una sola vez, {p}', 'up.haveKey': '¿Tienes una clave de licencia?',
       'up.keyPh': 'Pega la clave de tu correo de recibo', 'up.activate': 'Activar',
+      'ea.text': '¿Piensas seguir usando Tablenote? Reserva el precio de fundador antes de que abran los planes de pago. No se cobra nada.', 'ea.btn': 'Reservar mi precio', 'up.monthly': 'Mensual, {p}',
       'up.limit': 'Tienes {n} clientes, el máximo del plan gratuito. Puedes seguir viendo, editando y exportando tus notas sin costo. Para agregar más clientes, hazte miembro fundador.',
       'lic.paste': 'Pega la clave de licencia de tu correo de recibo.', 'lic.checking': 'Verificando tu clave…',
       'lic.ok': 'Activada. Los clientes ilimitados están desbloqueados en este dispositivo.',
@@ -507,8 +511,15 @@
     if (!l) return Promise.resolve();
     return licenseCall('deactivate', { license_key: l.key, instance_id: l.instanceId || '' }).then(done, done);
   }
+  // Shown only before sales open. A plain link: nothing from the app is sent or counted.
+  function earlyAccess() {
+    if (SALES.checkoutUrl || license()) return '';
+    var page = lang === 'fr' ? '../fr/' : lang === 'es' ? '../es/' : '../';
+    return '<div class="notice"><p>' + t('ea.text') + '</p><a class="btn small quiet" href="' + page + '?from=app#signup" target="_blank" rel="noopener">' + t('ea.btn') + '</a></div>';
+  }
   function upgradePanel(reason) {
     var buy = (SALES.checkoutUrl ? '<a class="btn" href="' + esc(checkoutLink(SALES.checkoutUrl)) + '" target="_blank" rel="noopener">' + esc(t('up.buy', { p: priceText(SALES.priceLabel) })) + '</a>' : '') +
+      (SALES.monthlyUrl ? '<a class="btn quiet" href="' + esc(checkoutLink(SALES.monthlyUrl)) + '" target="_blank" rel="noopener">' + esc(t('up.monthly', { p: priceText(SALES.monthlyLabel) })) + '</a>' : '') +
       (SALES.lifetimeUrl ? '<a class="btn quiet" href="' + esc(checkoutLink(SALES.lifetimeUrl)) + '" target="_blank" rel="noopener">' + esc(t('up.once', { p: priceText(SALES.lifetimeLabel) })) + '</a>' : '');
     return '<section class="panel" id="plan-panel"><h2>' + (isPro() ? (license().expiresAt ? t('up.founding') : t('up.lifetime')) : t('up.yourPlan')) + '</h2>' +
       (isPro()
@@ -635,6 +646,7 @@
     } else {
       h += '<div class="empty"><h2>' + t('list.emptyTitle') + '</h2><p>' + t('list.emptyText') + '</p><a class="btn" href="#/client/new">' + t('list.add') + '</a></div>';
     }
+    if (realNotes().length) h += earlyAccess();
     view.innerHTML = h;
   }
 
@@ -840,6 +852,7 @@
     var st = db.settings, real = realNotes().length, pi = ui.pendingImport, pr = ui.pendingRestore;
     var h = backToClients() + '<div class="page-head"><div><h1>' + t('d.title') + '</h1><p class="sub">' + t('d.sub') + '</p></div></div>';
     if (SALES.checkoutUrl || license()) h += upgradePanel();
+    h += earlyAccess();
     h += '<section class="panel"><h2>' + t('d.whereTitle') + '</h2><p>' + t('d.whereText') + '</p>' +
       '<div class="stat">' + plural(db.clients.length, 'client') + ' · ' + plural(db.notes.length, 'note') + (real !== db.notes.length ? t('d.example', { n: db.notes.length - real }) : '') + ' · ' + t('d.lastBackup', { d: st.lastBackupAt ? fmtDate(isoDay(new Date(st.lastBackupAt))) : t('never') }) + '</div></section>';
     if (FOLDER_OK) h += '<section class="panel"><h2>' + t('d.autoTitle') + '</h2>' + (auto.state === 'on'
